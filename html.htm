@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriGuide – Personalized Nutrition</title>
+    <link rel="stylesheet" href="css.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+
+</head>
+
+<body>
+
+    <!-- ===================== SPLASH ===================== -->
+    <div id="page-splash" class="page active">
+        <div class="splash-bg">
+            <div class="splash-overlay"></div>
+            <div class="splash-content">
+                <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+                <h1 class="splash-title">NutriGuide</h1>
+                <p class="splash-sub">Your AI-powered nutrition companion</p>
+                <div class="splash-btns">
+                    <button class="btn btn-primary btn-lg" onclick="showPage('page-login')">Sign In</button>
+                    <button class="btn btn-outline btn-lg" onclick="showPage('page-register')">Create Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== LOGIN ===================== -->
+    <div id="page-login" class="page">
+        <div class="auth-wrap">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo-icon sm"><i class="fas fa-leaf"></i></div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your NutriGuide account</p>
+                </div>
+                <form id="form-login" onsubmit="doLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="login-email" placeholder="you@example.com" required
+                            autocomplete="email" />
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <div class="input-eye">
+                            <input type="password" id="login-password" placeholder="••••••••" required
+                                autocomplete="current-password" />
+                            <button type="button" class="eye-toggle" onclick="togglePwd('login-password',this)"><i
+                                    class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div id="login-error" class="alert alert-error hidden"></div>
+                    <button type="submit" class="btn btn-primary w-full">Sign In <i
+                            class="fas fa-arrow-right"></i></button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a onclick="showPage('page-register')">Sign Up</a></p>
+                <button class="btn btn-ghost back-btn" onclick="showPage('page-splash')"><i
+                        class="fas fa-arrow-left"></i> Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== REGISTER ===================== -->
+    <div id="page-register" class="page">
+        <div class="auth-wrap">
+            <div class="auth-card wide">
+                <div class="auth-header">
+                    <div class="logo-icon sm"><i class="fas fa-leaf"></i></div>
+                    <h2>Create Account</h2>
+                    <p>Start your nutrition journey today</p>
+                </div>
+                <form id="form-register" onsubmit="doRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> First Name</label>
+                            <input type="text" id="reg-fname" placeholder="John" required />
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Last Name</label>
+                            <input type="text" id="reg-lname" placeholder="Doe" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="reg-email" placeholder="you@example.com" required />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <div class="input-eye">
+                                <input type="password" id="reg-password" placeholder="Min 6 chars" required
+                                    minlength="6" autocomplete="new-password" />
+                                <button type="button" class="eye-toggle" onclick="togglePwd('reg-password',this)"><i
+                                        class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Confirm Password</label>
+                            <div class="input-eye">
+                                <input type="password" id="reg-confirm" placeholder="Repeat password" required
+                                    autocomplete="new-password" />
+                                <button type="button" class="eye-toggle" onclick="togglePwd('reg-confirm',this)"><i
+                                        class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="reg-error" class="alert alert-error hidden"></div>
+                    <button type="submit" class="btn btn-primary w-full">Create Account <i
+                            class="fas fa-arrow-right"></i></button>
+                </form>
+                <p class="auth-switch">Already have an account? <a onclick="showPage('page-login')">Sign In</a></p>
+                <button class="btn btn-ghost back-btn" onclick="showPage('page-splash')"><i
+                        class="fas fa-arrow-left"></i> Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== PROFILE SETUP ===================== -->
+    <div id="page-profile-setup" class="page">
+        <div class="setup-wrap">
+            <div class="setup-card">
+                <div class="setup-header">
+                    <div class="logo-icon sm"><i class="fas fa-user-circle"></i></div>
+                    <h2>Complete Your Profile</h2>
+                    <p>Help us personalize your nutrition plan</p>
+                    <div class="step-bar">
+                        <div class="step active" data-step="1"><span>1</span> Personal</div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2"><span>2</span> Body Stats</div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3"><span>3</span> Diet</div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="4"><span>4</span> Goals</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal -->
+                <div id="setup-step-1" class="setup-step active">
+                    <h3>Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="s-dob" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="s-gender">
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other / Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number (optional)</label>
+                        <input type="tel" id="s-phone" placeholder="+1 234 567 8900" />
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(2)">Next <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 2: Body Stats -->
+                <div id="setup-step-2" class="setup-step">
+                    <h3>Body Statistics</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Height</label>
+                            <div class="unit-input">
+                                <input type="number" id="s-height" placeholder="175" min="50" max="300" />
+                                <select id="s-height-unit">
+                                    <option value="cm">cm</option>
+                                    <option value="ft">ft/in</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Weight</label>
+                            <div class="unit-input">
+                                <input type="number" id="s-weight" placeholder="70" min="20" max="500" />
+                                <select id="s-weight-unit">
+                                    <option value="kg">kg</option>
+                                    <option value="lbs">lbs</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bmi-display hidden" id="bmi-display">
+                        <div class="bmi-card">
+                            <span class="bmi-label">Your BMI</span>
+                            <span class="bmi-value" id="bmi-value">—</span>
+                            <span class="bmi-cat" id="bmi-cat">—</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Activity Level</label>
+                        <div class="activity-grid" id="activity-grid">
+                            <div class="activity-card" data-val="sedentary" onclick="selectActivity(this)">
+                                <i class="fas fa-couch"></i>
+                                <span>Sedentary</span>
+                                <small>Little or no exercise</small>
+                            </div>
+                            <div class="activity-card" data-val="light" onclick="selectActivity(this)">
+                                <i class="fas fa-walking"></i>
+                                <span>Light</span>
+                                <small>1–3 days/week</small>
+                            </div>
+                            <div class="activity-card" data-val="moderate" onclick="selectActivity(this)">
+                                <i class="fas fa-bicycle"></i>
+                                <span>Moderate</span>
+                                <small>3–5 days/week</small>
+                            </div>
+                            <div class="activity-card" data-val="active" onclick="selectActivity(this)">
+                                <i class="fas fa-running"></i>
+                                <span>Active</span>
+                                <small>6–7 days/week</small>
+                            </div>
+                            <div class="activity-card" data-val="very_active" onclick="selectActivity(this)">
+                                <i class="fas fa-dumbbell"></i>
+                                <span>Very Active</span>
+                                <small>Hard exercise daily</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-nav">
+                        <button class="btn btn-ghost" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i>
+                            Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(3); calcBMI()">Next <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Diet -->
+                <div id="setup-step-3" class="setup-step">
+                    <h3>Dietary Preferences & Allergies</h3>
+                    <div class="form-group">
+                        <label>Dietary Preference</label>
+                        <div class="tag-grid" id="diet-pref-grid">
+                            <div class="tag-btn" data-val="none" onclick="toggleTag(this,'diet')">No Restriction</div>
+                            <div class="tag-btn" data-val="vegetarian" onclick="toggleTag(this,'diet')">Vegetarian</div>
+                            <div class="tag-btn" data-val="vegan" onclick="toggleTag(this,'diet')">Vegan</div>
+                            <div class="tag-btn" data-val="pescatarian" onclick="toggleTag(this,'diet')">Pescatarian
+                            </div>
+                            <div class="tag-btn" data-val="keto" onclick="toggleTag(this,'diet')">Keto</div>
+                            <div class="tag-btn" data-val="paleo" onclick="toggleTag(this,'diet')">Paleo</div>
+                            <div class="tag-btn" data-val="mediterranean" onclick="toggleTag(this,'diet')">Mediterranean
+                            </div>
+                            <div class="tag-btn" data-val="gluten-free" onclick="toggleTag(this,'diet')">Gluten-Free
+                            </div>
+                            <div class="tag-btn" data-val="dairy-free" onclick="toggleTag(this,'diet')">Dairy-Free</div>
+                            <div class="tag-btn" data-val="halal" onclick="toggleTag(this,'diet')">Halal</div>
+                            <div class="tag-btn" data-val="kosher" onclick="toggleTag(this,'diet')">Kosher</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Food Allergies <small>(select all that apply)</small></label>
+                        <div class="tag-grid" id="allergy-grid">
+                            <div class="tag-btn allergy" data-val="none" onclick="toggleTag(this,'allergy')">None</div>
+                            <div class="tag-btn allergy" data-val="peanuts" onclick="toggleTag(this,'allergy')">🥜
+                                Peanuts</div>
+                            <div class="tag-btn allergy" data-val="tree_nuts" onclick="toggleTag(this,'allergy')">🌰
+                                Tree Nuts</div>
+                            <div class="tag-btn allergy" data-val="milk" onclick="toggleTag(this,'allergy')">🥛 Milk /
+                                Dairy</div>
+                            <div class="tag-btn allergy" data-val="eggs" onclick="toggleTag(this,'allergy')">🥚 Eggs
+                            </div>
+                            <div class="tag-btn allergy" data-val="wheat" onclick="toggleTag(this,'allergy')">🌾 Wheat
+                            </div>
+                            <div class="tag-btn allergy" data-val="soy" onclick="toggleTag(this,'allergy')">🫘 Soy</div>
+                            <div class="tag-btn allergy" data-val="fish" onclick="toggleTag(this,'allergy')">🐟 Fish
+                            </div>
+                            <div class="tag-btn allergy" data-val="shellfish" onclick="toggleTag(this,'allergy')">🦐
+                                Shellfish</div>
+                            <div class="tag-btn allergy" data-val="sesame" onclick="toggleTag(this,'allergy')">Sesame
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Medical Conditions (optional)</label>
+                        <div class="tag-grid" id="condition-grid">
+                            <div class="tag-btn cond" data-val="none" onclick="toggleTag(this,'condition')">None</div>
+                            <div class="tag-btn cond" data-val="diabetes" onclick="toggleTag(this,'condition')">Diabetes
+                            </div>
+                            <div class="tag-btn cond" data-val="hypertension" onclick="toggleTag(this,'condition')">
+                                Hypertension</div>
+                            <div class="tag-btn cond" data-val="heart_disease" onclick="toggleTag(this,'condition')">
+                                Heart Disease</div>
+                            <div class="tag-btn cond" data-val="celiac" onclick="toggleTag(this,'condition')">Celiac
+                            </div>
+                            <div class="tag-btn cond" data-val="ibs" onclick="toggleTag(this,'condition')">IBS</div>
+                        </div>
+                    </div>
+                    <div class="step-nav">
+                        <button class="btn btn-ghost" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i>
+                            Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(4)">Next <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Goals -->
+                <div id="setup-step-4" class="setup-step">
+                    <h3>Your Health Goals</h3>
+                    <div class="form-group">
+                        <label>Primary Goal</label>
+                        <div class="goal-grid" id="goal-grid">
+                            <div class="goal-card" data-val="lose_weight" onclick="selectGoal(this)">
+                                <i class="fas fa-weight-scale"></i>
+                                <span>Lose Weight</span>
+                            </div>
+                            <div class="goal-card" data-val="maintain" onclick="selectGoal(this)">
+                                <i class="fas fa-balance-scale"></i>
+                                <span>Maintain Weight</span>
+                            </div>
+                            <div class="goal-card" data-val="gain_muscle" onclick="selectGoal(this)">
+                                <i class="fas fa-dumbbell"></i>
+                                <span>Gain Muscle</span>
+                            </div>
+                            <div class="goal-card" data-val="boost_energy" onclick="selectGoal(this)">
+                                <i class="fas fa-bolt"></i>
+                                <span>Boost Energy</span>
+                            </div>
+                            <div class="goal-card" data-val="improve_health" onclick="selectGoal(this)">
+                                <i class="fas fa-heart-pulse"></i>
+                                <span>Improve Health</span>
+                            </div>
+                            <div class="goal-card" data-val="manage_condition" onclick="selectGoal(this)">
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Manage Condition</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Weekly Goal (calorie adjustment)</label>
+                        <div class="range-wrap">
+                            <input type="range" id="s-calorie-adj" min="-1000" max="1000" step="100" value="0"
+                                oninput="updateCalorieAdj(this.value)" />
+                            <div class="range-labels">
+                                <span>−1000 kcal</span>
+                                <span id="calorie-adj-val" class="range-center">±0 kcal/day</span>
+                                <span>+1000 kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="setup-error" class="alert alert-error hidden"></div>
+                    <div class="step-nav">
+                        <button class="btn btn-ghost" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i>
+                            Back</button>
+                        <button class="btn btn-success" onclick="saveProfile()">Save & Continue <i
+                                class="fas fa-check"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MAIN APP ===================== -->
+    <div id="page-app" class="page">
+
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-logo"><i class="fas fa-leaf"></i> NutriGuide</div>
+                <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="user-mini" id="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">JD</div>
+                <div>
+                    <div class="user-name" id="sidebar-name">John Doe</div>
+                    <div class="user-email" id="sidebar-email">john@example.com</div>
+                </div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item active" data-tab="tab-dashboard" onclick="switchTab(this)">
+                    <i class="fas fa-house"></i> Dashboard
+                </li>
+                <li class="nav-item" data-tab="tab-scan" onclick="switchTab(this)">
+                    <i class="fas fa-barcode"></i> Food Scanner
+                </li>
+                <li class="nav-item" data-tab="tab-search" onclick="switchTab(this)">
+                    <i class="fas fa-search"></i> Food Search
+                </li>
+                <li class="nav-item" data-tab="tab-meal-plan" onclick="switchTab(this)">
+                    <i class="fas fa-utensils"></i> Meal Plans
+                </li>
+                <li class="nav-item" data-tab="tab-tracker" onclick="switchTab(this)">
+                    <i class="fas fa-chart-line"></i> Food Log
+                </li>
+                <li class="nav-item" data-tab="tab-profile" onclick="switchTab(this)">
+                    <i class="fas fa-user-cog"></i> My Profile
+                </li>
+                <li class="nav-item" data-tab="tab-settings" onclick="switchTab(this)">
+                    <i class="fas fa-gear"></i> Settings
+                </li>
+            </ul>
+            <div class="sidebar-bottom">
+                <button class="btn btn-ghost sidebar-logout" onclick="doLogout()"><i
+                        class="fas fa-right-from-bracket"></i> Sign Out</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="topbar-title" id="topbar-title">Dashboard</div>
+                <div class="topbar-right">
+                    <button class="icon-btn" onclick="switchTab(document.querySelector('[data-tab=tab-scan]'))"><i
+                            class="fas fa-barcode"></i></button>
+                    <div class="user-avatar sm" id="topbar-avatar"
+                        onclick="switchTab(document.querySelector('[data-tab=tab-profile]'))">JD</div>
+                </div>
+            </header>
+
+            <!-- ===== TAB: Dashboard ===== -->
+            <div id="tab-dashboard" class="tab-content active">
+                <div class="content-pad">
+                    <div class="welcome-banner" id="welcome-banner">
+                        <div class="welcome-text">
+                            <h2 id="welcome-msg">Good morning! 👋</h2>
+                            <p id="welcome-sub">Here's your nutrition summary for today.</p>
+                        </div>
+                        <div class="welcome-img"><i class="fas fa-bowl-food"></i></div>
+                    </div>
+
+                    <!-- Calorie Summary -->
+                    <div class="section-title">Today's Nutrition <span class="date-badge" id="today-date"></span></div>
+                    <div class="stat-grid">
+                        <div class="stat-card primary">
+                            <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                            <div class="stat-info">
+                                <div class="stat-val" id="cal-consumed">0</div>
+                                <div class="stat-label">kcal Consumed</div>
+                            </div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-icon"><i class="fas fa-target"></i></div>
+                            <div class="stat-info">
+                                <div class="stat-val" id="cal-goal">2000</div>
+                                <div class="stat-label">Daily Goal</div>
+                            </div>
+                        </div>
+                        <div class="stat-card orange">
+                            <div class="stat-icon"><i class="fas fa-minus-circle"></i></div>
+                            <div class="stat-info">
+                                <div class="stat-val" id="cal-remaining">2000</div>
+                                <div class="stat-label">Remaining</div>
+                            </div>
+                        </div>
+                        <div class="stat-card blue">
+                            <div class="stat-icon"><i class="fas fa-droplet"></i></div>
+                            <div class="stat-info">
+                                <div class="stat-val" id="water-count">0</div>
+                                <div class="stat-label">Water (glasses)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Macro Progress -->
+                    <div class="section-title">Macronutrients</div>
+                    <div class="macro-bars">
+                        <div class="macro-row">
+                            <span class="macro-name">Protein</span>
+                            <div class="macro-bar-wrap">
+                                <div class="macro-bar protein" id="bar-protein"></div>
+                            </div>
+                            <span class="macro-pct" id="pct-protein">0%</span>
+                        </div>
+                        <div class="macro-row">
+                            <span class="macro-name">Carbs</span>
+                            <div class="macro-bar-wrap">
+                                <div class="macro-bar carbs" id="bar-carbs"></div>
+                            </div>
+                            <span class="macro-pct" id="pct-carbs">0%</span>
+                        </div>
+                        <div class="macro-row">
+                            <span class="macro-name">Fat</span>
+                            <div class="macro-bar-wrap">
+                                <div class="macro-bar fat" id="bar-fat"></div>
+                            </div>
+                            <span class="macro-pct" id="pct-fat">0%</span>
+                        </div>
+                        <div class="macro-row">
+                            <span class="macro-name">Fiber</span>
+                            <div class="macro-bar-wrap">
+                                <div class="macro-bar fiber" id="bar-fiber"></div>
+                            </div>
+                            <span class="macro-pct" id="pct-fiber">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Water Tracker -->
+                    <div class="section-title">Water Intake</div>
+                    <div class="water-tracker">
+                        <div class="water-glasses" id="water-glasses"></div>
+                        <button class="btn btn-sm btn-primary" onclick="addWater()"><i class="fas fa-plus"></i> Add
+                            Glass</button>
+                        <button class="btn btn-sm btn-ghost" onclick="resetWater()"><i class="fas fa-rotate-left"></i>
+                            Reset</button>
+                    </div>
+
+                    <!-- Recommended Foods -->
+                    <div class="section-title">Recommended Foods For You</div>
+                    <div class="reco-scroll" id="reco-foods"></div>
+
+                    <!-- Quick Log -->
+                    <div class="section-title">Quick Food Log</div>
+                    <div class="quick-log-wrap">
+                        <input type="text" id="quick-search-inp" placeholder="Search food to log..."
+                            oninput="quickSearch(this.value)" />
+                        <div id="quick-search-results" class="quick-results hidden"></div>
+                    </div>
+
+                    <!-- Today's Meals -->
+                    <div class="section-title">Today's Meals</div>
+                    <div id="today-meals" class="meal-log-list"></div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Food Scanner ===== -->
+            <div id="tab-scan" class="tab-content">
+                <div class="content-pad">
+                    <h2 class="tab-heading"><i class="fas fa-barcode"></i> Food Scanner</h2>
+                    <p class="tab-sub">Search by food name or barcode/UPC code using the USDA FoodData Central database.
+                    </p>
+
+                    <div class="scan-options">
+                        <div class="scan-card active" id="scan-tab-search" onclick="switchScanTab('search')">
+                            <i class="fas fa-search"></i> Search by Name
+                        </div>
+                        <div class="scan-card" id="scan-tab-barcode" onclick="switchScanTab('barcode')">
+                            <i class="fas fa-barcode"></i> Barcode / UPC
+                        </div>
+                    </div>
+
+                    <!-- Scan by Name -->
+                    <div id="scan-section-search" class="scan-section active">
+                        <div class="search-bar-wrap">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="scan-name-input" placeholder="e.g. Apple, Chicken breast, Almonds…"
+                                oninput="debouncedScanSearch(this.value)" />
+                            <button class="btn btn-primary" onclick="doScanSearch()">Search <i
+                                    class="fas fa-arrow-right"></i></button>
+                        </div>
+                        <div class="filter-row">
+                            <label>Data Type:</label>
+                            <select id="scan-datatype">
+                                <option value="">All</option>
+                                <option value="Foundation">Foundation</option>
+                                <option value="Branded">Branded</option>
+                                <option value="SR Legacy">SR Legacy</option>
+                                <option value="Survey (FNDDS)">Survey (FNDDS)</option>
+                            </select>
+                            <label>Results:</label>
+                            <select id="scan-pagesize">
+                                <option value="10">10</option>
+                                <option value="20" selected>20</option>
+                                <option value="50">50</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Scan by Barcode -->
+                    <div id="scan-section-barcode" class="scan-section">
+                        <div class="barcode-wrap">
+                            <div class="barcode-icon"><i class="fas fa-barcode"></i></div>
+                            <p>Enter a UPC or EAN barcode to look up branded food nutrition data.</p>
+                            <div class="search-bar-wrap">
+                                <i class="fas fa-hashtag search-icon"></i>
+                                <input type="text" id="scan-barcode-input" placeholder="e.g. 016000275287" />
+                                <button class="btn btn-primary" onclick="doBarcodeSearch()">Look Up <i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scan-loading" class="loader-wrap hidden">
+                        <div class="loader"></div><span>Searching USDA database…</span>
+                    </div>
+                    <div id="scan-results" class="scan-results-grid"></div>
+                    <div id="scan-pagination" class="pagination hidden"></div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Food Search (USDA) ===== -->
+            <div id="tab-search" class="tab-content">
+                <div class="content-pad">
+                    <h2 class="tab-heading"><i class="fas fa-database"></i> USDA Food Database</h2>
+                    <p class="tab-sub">Search the full USDA FoodData Central database for detailed nutritional
+                        information.</p>
+                    <div class="search-bar-wrap">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="usda-search-input" placeholder="Search any food…"
+                            onkeypress="if(event.key==='Enter') doUSDASearch()" />
+                        <button class="btn btn-primary" onclick="doUSDASearch()">Search</button>
+                    </div>
+                    <div id="usda-loading" class="loader-wrap hidden">
+                        <div class="loader"></div><span>Fetching from USDA…</span>
+                    </div>
+                    <div id="usda-results" class="usda-results"></div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Meal Plans ===== -->
+            <div id="tab-meal-plan" class="tab-content">
+                <div class="content-pad">
+                    <h2 class="tab-heading"><i class="fas fa-utensils"></i> Personalized Meal Plans</h2>
+                    <p class="tab-sub">Meal plans tailored to your goals, preferences, and allergies.</p>
+                    <div class="plan-controls">
+                        <button class="btn btn-primary" onclick="generateMealPlan()"><i class="fas fa-rotate"></i>
+                            Generate New Plan</button>
+                        <select id="plan-days" onchange="generateMealPlan()">
+                            <option value="1">1-Day Plan</option>
+                            <option value="3" selected>3-Day Plan</option>
+                            <option value="7">7-Day Plan</option>
+                        </select>
+                    </div>
+                    <div id="meal-plan-container" class="meal-plan-container"></div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Food Log / Tracker ===== -->
+            <div id="tab-tracker" class="tab-content">
+                <div class="content-pad">
+                    <h2 class="tab-heading"><i class="fas fa-chart-line"></i> Food Log & Tracker</h2>
+                    <div class="log-header">
+                        <input type="date" id="log-date" onchange="loadLogDate(this.value)" />
+                        <button class="btn btn-primary btn-sm" onclick="showLogModal()"><i class="fas fa-plus"></i> Add
+                            Food</button>
+                    </div>
+                    <div class="log-summary-strip" id="log-summary"></div>
+                    <div id="log-meals-section" class="log-meals-section">
+                        <div class="meal-section" id="log-breakfast">
+                            <div class="meal-section-header"><i class="fas fa-sun"></i> Breakfast</div>
+                            <div class="meal-items" id="breakfast-items"></div>
+                            <button class="add-to-meal" onclick="showLogModal('breakfast')"><i class="fas fa-plus"></i>
+                                Add</button>
+                        </div>
+                        <div class="meal-section" id="log-lunch">
+                            <div class="meal-section-header"><i class="fas fa-cloud-sun"></i> Lunch</div>
+                            <div class="meal-items" id="lunch-items"></div>
+                            <button class="add-to-meal" onclick="showLogModal('lunch')"><i class="fas fa-plus"></i>
+                                Add</button>
+                        </div>
+                        <div class="meal-section" id="log-dinner">
+                            <div class="meal-section-header"><i class="fas fa-moon"></i> Dinner</div>
+                            <div class="meal-items" id="dinner-items"></div>
+                            <button class="add-to-meal" onclick="showLogModal('dinner')"><i class="fas fa-plus"></i>
+                                Add</button>
+                        </div>
+                        <div class="meal-section" id="log-snacks">
+                            <div class="meal-section-header"><i class="fas fa-cookie"></i> Snacks</div>
+                            <div class="meal-items" id="snacks-items"></div>
+                            <button class="add-to-meal" onclick="showLogModal('snacks')"><i class="fas fa-plus"></i>
+                                Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Profile ===== -->
+            <div id="tab-profile" class="tab-content">
+                <div class="content-pad">
+                    <h2 class="tab-heading"><i class="fas fa-user-cog"></i> My Profile</h2>
+                    <div class="profile-grid">
+                        <div class="profile-avatar-section">
+                            <div class="profile-avatar" id="profile-avatar-big">JD</div>
+                            <div class="profile-name" id="profile-full-name">John Doe</div>
+                            <div class="profile-email" id="profile-email-disp">john@example.com</div>
+                            <div class="bmi-badge" id="profile-bmi-badge">BMI: —</div>
+                        </div>
+                        <div class="profile-details">
+                            <div class="profile-section">
+                                <h3><i class="fas fa-id-card"></i> Personal Info</h3>
+                                <div class="detail-grid" id="profile-personal"></div>
+                            </div>
+                            <div class="profile-section">
+                                <h3><i class="fas fa-chart-bar"></i> Health Stats</h3>
+                                <div class="detail-grid" id="profile-health"></div>
+                            </div>
+                            <div class="profile-section">
+                                <h3><i class="fas fa-leaf"></i> Diet & Allergies</h3>
+                                <div class="detail-grid" id="profile-diet"></div>
+                            </div>
+                            <div class="profile-section">
+                                <h3><i class="fas fa-bullseye"></i> Goals</h3>
+                                <div class="detail-grid" id="profile-goals"></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="showPage('page-profile-setup')"><i
+                                    class="fas fa-pen"></i> Edit Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Settings ===== -->
+            <div id="tab-settings" class="tab-content">
+                <div class="content-pad">
+                    <h2 class="tab-heading"><i class="fas fa-gear"></i> Settings</h2>
+                    <div class="settings-section">
+                        <h3><i class="fas fa-key"></i> USDA FoodData Central API Key</h3>
+                        <p>Enter your API key from <a href="https://fdc.nal.usda.gov/api-key-signup"
+                                target="_blank">fdc.nal.usda.gov/api-key-signup</a>. The DEMO_KEY is pre-loaded but has
+                            lower rate limits.</p>
+                        <div class="api-key-wrap">
+                            <div class="input-eye">
+                                <input type="password" id="api-key-input" placeholder="Enter your USDA API key"
+                                    autocomplete="off" />
+                                <button type="button" class="eye-toggle" onclick="togglePwd('api-key-input',this)"><i
+                                        class="fas fa-eye"></i></button>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveApiKey()">Save Key</button>
+                            <button class="btn btn-ghost" onclick="testApiKey()">Test Key</button>
+                        </div>
+                        <div id="api-key-status" class="api-status hidden"></div>
+                        <div class="api-help-box">
+                            <h4>📋 How to get your free API key:</h4>
+                            <ol>
+                                <li>Visit <strong>fdc.nal.usda.gov/api-key-signup</strong></li>
+                                <li>Fill in the registration form (First name, Last name, Email, Organization)</li>
+                                <li>Click "Signup" – the key is emailed to you instantly</li>
+                                <li>Copy the key and paste it above, then click Save</li>
+                            </ol>
+                            <p><strong>Rate limits:</strong> DEMO_KEY = 30 req/hour | Personal key = 1,000 req/hour</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3><i class="fas fa-sun"></i> Appearance</h3>
+                        <div class="theme-toggle-row">
+                            <span>Dark Mode</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode(this.checked)" />
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        <div class="toggle-row">
+                            <span>Meal reminders</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notif-meals" checked />
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <span>Water reminders</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notif-water" checked />
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section danger-zone">
+                        <h3><i class="fas fa-trash"></i> Danger Zone</h3>
+                        <button class="btn btn-danger" onclick="clearAllData()">Clear All My Data</button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /main-content -->
+    </div><!-- /page-app -->
+
+    <!-- ===== FOOD DETAIL MODAL ===== -->
+    <div id="modal-food" class="modal-overlay hidden" onclick="closeModal('modal-food',event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('modal-food').classList.add('hidden')"><i
+                    class="fas fa-times"></i></button>
+            <h3 id="modal-food-name">Food Name</h3>
+            <div class="modal-brand" id="modal-food-brand"></div>
+            <div class="modal-calories"><span id="modal-food-cal">—</span> kcal <small>per 100g</small></div>
+            <div class="macro-detail-grid" id="modal-macros"></div>
+            <div class="nutrient-list" id="modal-nutrients"></div>
+            <div class="log-food-row">
+                <input type="number" id="modal-serving" value="100" min="1" max="2000" />
+                <span>grams</span>
+                <select id="modal-meal-type">
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snacks">Snacks</option>
+                </select>
+                <button class="btn btn-primary" onclick="logFoodFromModal()"><i class="fas fa-plus"></i> Log
+                    Food</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOG FOOD MODAL ===== -->
+    <div id="modal-log" class="modal-overlay hidden" onclick="closeModal('modal-log',event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('modal-log').classList.add('hidden')"><i
+                    class="fas fa-times"></i></button>
+            <h3>Log Food</h3>
+            <div class="search-bar-wrap">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="modal-log-search" placeholder="Search food to log…"
+                    oninput="debouncedModalSearch(this.value)" />
+            </div>
+            <div id="modal-log-results" class="modal-search-results"></div>
+        </div>
+    </div>
+
+    <!-- ===== SIDEBAR OVERLAY ===== -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="toggleSidebar()"></div>
+
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
